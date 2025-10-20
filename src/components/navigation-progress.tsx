@@ -1,12 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { Progress } from '@/components/ui/progress'
 
 export function NavigationProgress() {
   const pathname = usePathname()
-  const searchParams = useSearchParams()
   const [loading, setLoading] = useState(false)
   const [progress, setProgress] = useState(0)
 
@@ -24,7 +23,7 @@ export function NavigationProgress() {
     }, 100)
 
     return () => clearTimeout(timer)
-  }, [pathname, searchParams])
+  }, [pathname])
 
   if (!loading) return null
 

@@ -32,10 +32,3 @@ export const updateTodoSchema = z.object({
 // Tipos inferidos dos schemas
 export type CreateTodoData = z.infer<typeof createTodoSchema>
 export type UpdateTodoData = z.infer<typeof updateTodoSchema>
-
-// Schema para filtros da tabela
-export const todoFiltersSchema = z.object({
-  search: z.string().optional(),
-  userId: z.number().optional(),
-  completed: z.boolean().optional(),
-})
