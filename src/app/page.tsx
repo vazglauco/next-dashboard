@@ -38,19 +38,21 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <Card className="opacity-50">
+          <Card className="hover:shadow-md transition-shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BarChart3 className="h-5 w-5" />
-                Relatórios
+                Tarefas
               </CardTitle>
               <CardDescription>
-                Dashboards e gráficos de dados (em breve)
+                CRUD completo de tarefas com React Hook Form e Zod
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button disabled className="w-full">
-                Em breve
+              <Button asChild className="w-full">
+                <Link href="/todos">
+                  Ver Tarefas
+                </Link>
               </Button>
             </CardContent>
           </Card>
@@ -95,16 +97,16 @@ export default function Home() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">React Table</CardTitle>
+                <CardTitle className="text-lg">CRUD de Tarefas</CardTitle>
                 <CardDescription>
-                  Tabela headless com filtros e ordenação
+                  Operações completas com validação e otimização
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <ul className="text-sm space-y-1 text-muted-foreground">
-                  <li>• Filtro global em tempo real</li>
-                  <li>• Ordenação por coluna</li>
-                  <li>• Estados de loading e erro</li>
+                  <li>• Criar, editar e deletar tarefas</li>
+                  <li>• Formulários com validação Zod</li>
+                  <li>• Atualizações otimistas</li>
                 </ul>
               </CardContent>
             </Card>
