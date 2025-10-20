@@ -2,25 +2,23 @@
 
 Painel administrativo minimalista construído com Next.js, TypeScript, Tailwind CSS e shadcn/ui.
 
-## 🚀 Fase 1 - Listagem de Usuários (Concluída)
+## 🚀 Fases Implementadas
 
-Implementação de listagem de usuários com cache inteligente usando:
-
+### ✅ Fase 1 - Listagem de Usuários (Concluída)
 - **React Query** para gerenciamento de estado de servidor
 - **React Table** para tabela headless com filtros e ordenação
-- **shadcn/ui** para componentes consistentes
-- **JSONPlaceholder API** como fonte de dados
+- **App Router** com loading.tsx e error.tsx nativos
+- Cache automático com 5min stale time
+- Tabela responsiva com filtro global e ordenação
+- Estados de loading, erro e vazio tratados pelo Next.js
 
-### ✨ Features Implementadas
-
-- ✅ Cache automático com React Query (5 min stale time)
-- ✅ Tabela responsiva com filtro global em tempo real
-- ✅ Ordenação por colunas (ID, Nome, Username, Email, Empresa, Cidade)
-- ✅ Estados de loading, erro e vazio
-- ✅ Retry inteligente para erros de rede
-- ✅ DevTools do React Query em desenvolvimento
-- ✅ Toast notifications para feedbacks
-- ✅ Acessibilidade com ARIA labels
+### ✅ Fase 2 - Navegação e Relação Users ↔ Todos (Concluída)
+- **Roteamento dinâmico** com `/users/[id]`
+- **Server Components** para SSR de detalhes do usuário
+- **Fetch paralelo** de usuário + tarefas no servidor
+- **Cache compartilhado** entre lista e detalhes
+- UI completa para visualização de tarefas por usuário
+- Loading e error states específicos para cada página
 
 ## 🛠️ Stack Tecnológica
 
@@ -36,22 +34,31 @@ Implementação de listagem de usuários com cache inteligente usando:
 ```
 src/
 ├── app/
-│   ├── globals.css          # Estilos globais
-│   ├── layout.tsx           # Layout raiz com providers
-│   ├── page.tsx             # Homepage com navegação
+│   ├── globals.css             # Estilos globais
+│   ├── layout.tsx              # Layout raiz com providers  
+│   ├── page.tsx                # Homepage com navegação
 │   └── users/
-│       └── page.tsx         # Página de listagem de usuários
+│       ├── page.tsx            # Lista de usuários
+│       ├── loading.tsx         # Loading para lista
+│       ├── error.tsx           # Error boundary para lista
+│       └── [id]/
+│           ├── page.tsx        # Detalhes do usuário (dinâmico)
+│           ├── loading.tsx     # Loading para detalhes
+│           └── error.tsx       # Error boundary para detalhes
 ├── components/
 │   ├── providers/
 │   │   └── query-provider.tsx  # Provider do React Query
 │   ├── ui/                     # Componentes shadcn/ui
 │   └── users/
-│       └── users-list.tsx      # Componente da tabela de usuários
+│       ├── users-list.tsx      # Tabela com navegação
+│       ├── users-list-server.tsx     # Server data fetching (lista)
+│       ├── user-detail-server.tsx    # Server data fetching (detalhes)
+│       └── user-detail-client.tsx    # UI de detalhes + todos
 └── lib/
-    ├── api.ts              # Funções de API
+    ├── api.ts              # Funções de API (users + todos) 
     ├── hooks/
-    │   └── use-users.ts    # Hooks personalizados
-    ├── types.ts            # Tipos TypeScript
+    │   └── use-users.ts    # Hooks personalizados (users + todos)
+    ├── types.ts            # Tipos TypeScript (User + Todo)
     └── utils.ts            # Utilitários (shadcn)
 ```
 
@@ -97,9 +104,9 @@ userKeys = {
 
 ## 🎯 Próximas Fases
 
-- **Fase 2:** Sistema de autenticação e login
-- **Fase 3:** CRUD completo de tarefas
-- **Fase 4:** Dashboard com gráficos e métricas
+- **Fase 3:** CRUD completo de tarefas (criar, editar, deletar todos)
+- **Fase 4:** Sistema de autenticação e login
+- **Fase 5:** Dashboard com gráficos e métricas
 
 ## 📊 Performance
 

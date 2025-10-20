@@ -11,7 +11,8 @@ import {
   type SortingState,
   type ColumnFiltersState,
 } from '@tanstack/react-table'
-import { ArrowUpDown, Search } from 'lucide-react'
+import { ArrowUpDown, Search, Eye } from 'lucide-react'
+import Link from 'next/link'
 
 import { useUsers } from '@/lib/hooks/use-users'
 import { User } from '@/lib/types'
@@ -133,6 +134,19 @@ export function UsersList({ initialData }: UsersListClientProps = {}) {
         cell: ({ getValue }) => (
           <div className="text-sm">{getValue()}</div>
         ),
+      }),
+      columnHelper.display({
+        id: 'actions',
+        header: 'Ações',
+        cell: ({ row }) => (
+          <Button asChild size="sm" variant="outline">
+            <Link href={`/users/${row.original.id}`}>
+              <Eye className="h-4 w-4 mr-2" />
+              Ver Detalhes
+            </Link>
+          </Button>
+        ),
+        size: 120,
       }),
     ],
     []

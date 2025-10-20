@@ -18,8 +18,9 @@ export default function UsersPage() {
           </p>
         </div>
         
+        <Suspense>
           <UsersListServer />
-       
+        </Suspense>
       </div>
     </main>
   )
