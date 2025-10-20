@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/dialog'
 import { updateTodoSchema, UpdateTodoData } from '@/lib/schemas/todo-schemas'
 import { Todo } from '@/lib/types'
+import { useFocusTrap } from '@/lib/hooks/use-focus'
 import { Loader2 } from 'lucide-react'
 
 interface EditTodoFormProps {
@@ -37,6 +38,8 @@ interface EditTodoFormProps {
 }
 
 export function EditTodoForm({ todo, open, onOpenChange, onSubmit, isLoading = false }: EditTodoFormProps) {
+  const focusTrapRef = useFocusTrap<HTMLDivElement>()
+  
   const form = useForm<UpdateTodoData>({
     resolver: zodResolver(updateTodoSchema),
     defaultValues: {
@@ -65,7 +68,7 @@ export function EditTodoForm({ todo, open, onOpenChange, onSubmit, isLoading = f
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent ref={focusTrapRef} className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>Editar Tarefa</DialogTitle>
           <DialogDescription>

@@ -14,6 +14,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
+import { StatusBadge } from '@/components/ui/status-badge'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { DataTable } from '@/components/ui/data-table'
 import { Todo } from '@/lib/types'
@@ -147,19 +148,9 @@ export function TodosListClient({ initialTodos }: TodosListClientProps) {
       cell: ({ row }) => {
         const completed = row.getValue('completed') as boolean
         return (
-          <div className="flex items-center space-x-2">
-            {completed ? (
-              <Badge variant="default" className="bg-green-100 text-green-800 hover:bg-green-100">
-                <CheckCircle className="mr-1 h-3 w-3" />
-                Concluída
-              </Badge>
-            ) : (
-              <Badge variant="secondary">
-                <Circle className="mr-1 h-3 w-3" />
-                Pendente
-              </Badge>
-            )}
-          </div>
+          <StatusBadge status={completed ? 'success' : 'pending'}>
+            {completed ? 'Concluída' : 'Pendente'}
+          </StatusBadge>
         )
       },
       filterFn: (row, id, value) => {

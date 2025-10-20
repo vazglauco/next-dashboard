@@ -1,6 +1,8 @@
 import { Metadata } from 'next'
 import { Suspense } from 'react'
 import { UsersListServer } from '@/components/users/users-list-server'
+import { PageContainer, PageHeader, PageContent } from '@/components/ui/page-layout'
+import { LoadingState } from '@/components/ui/loading-state'
 
 export const metadata: Metadata = {
   title: 'Usuários | Next Dashboard',
@@ -9,19 +11,17 @@ export const metadata: Metadata = {
 
 export default function UsersPage() {
   return (
-    <main className="container mx-auto px-4 py-8">
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Usuários</h1>
-          <p className="text-muted-foreground">
-            Lista de usuários obtida da API JSONPlaceholder
-          </p>
-        </div>
+    <PageContainer>
+      <PageContent>
+        <PageHeader
+          title="Usuários"
+          description="Lista de usuários obtida da API JSONPlaceholder"
+        />
         
-        <Suspense>
+        <Suspense fallback={<LoadingState type="table" rows={6} />}>
           <UsersListServer />
         </Suspense>
-      </div>
-    </main>
+      </PageContent>
+    </PageContainer>
   )
 }

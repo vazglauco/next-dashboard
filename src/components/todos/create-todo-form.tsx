@@ -24,6 +24,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { createTodoSchema, CreateTodoData } from '@/lib/schemas/todo-schemas'
+import { useFocusTrap } from '@/lib/hooks/use-focus'
 import { Loader2 } from 'lucide-react'
 
 interface CreateTodoFormProps {
@@ -34,6 +35,8 @@ interface CreateTodoFormProps {
 }
 
 export function CreateTodoForm({ open, onOpenChange, onSubmit, isLoading = false }: CreateTodoFormProps) {
+  const focusTrapRef = useFocusTrap<HTMLDivElement>()
+  
   const form = useForm<CreateTodoData>({
     resolver: zodResolver(createTodoSchema),
     defaultValues: {
@@ -50,7 +53,7 @@ export function CreateTodoForm({ open, onOpenChange, onSubmit, isLoading = false
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent ref={focusTrapRef} className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>Criar Nova Tarefa</DialogTitle>
           <DialogDescription>

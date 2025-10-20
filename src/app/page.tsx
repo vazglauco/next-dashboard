@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageContainer, PageContent } from "@/components/ui/page-layout";
 import { Users, BarChart3, Settings } from "lucide-react";
 
 export default function Home() {
   return (
-    <main className="container mx-auto px-4 py-8">
-      <div className="space-y-8">
+    <PageContainer>
+      <PageContent>
         {/* Header */}
         <div className="text-center space-y-4">
           <h1 className="text-4xl font-bold tracking-tight">
@@ -112,7 +113,7 @@ export default function Home() {
             </Card>
           </div>
         </div>
-      </div>
-    </main>
+      </PageContent>
+    </PageContainer>
   );
 }
