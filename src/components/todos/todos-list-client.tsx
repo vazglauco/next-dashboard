@@ -47,6 +47,10 @@ export function TodosListClient({ initialTodos }: TodosListClientProps) {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState('')
 
+  // Estados dos filtros para controlar os selects
+  const [userIdFilter, setUserIdFilter] = useState<string>('all')
+  const [completedFilter, setCompletedFilter] = useState<string>('all')
+
   // Estados dos modais
   const [createModalOpen, setCreateModalOpen] = useState(false)
   const [editModalOpen, setEditModalOpen] = useState(false)
@@ -132,6 +136,9 @@ export function TodosListClient({ initialTodos }: TodosListClientProps) {
           Usuário {row.getValue('userId')}
         </Badge>
       ),
+      filterFn: (row, id, value) => {
+        return row.getValue(id) === value
+      },
       size: 100,
     },
     {
@@ -154,6 +161,9 @@ export function TodosListClient({ initialTodos }: TodosListClientProps) {
             )}
           </div>
         )
+      },
+      filterFn: (row, id, value) => {
+        return row.getValue(id) === value
       },
       size: 120,
     },
@@ -239,10 +249,11 @@ export function TodosListClient({ initialTodos }: TodosListClientProps) {
             className="max-w-sm"
           />
           <Select
-            value={(table.getColumn('userId')?.getFilterValue() as string) ?? ''}
-            onValueChange={(value) =>
-              table.getColumn('userId')?.setFilterValue(value === 'all' ? '' : parseInt(value))
-            }
+            value={userIdFilter}
+            onValueChange={(value) => {
+              setUserIdFilter(value)
+              table.getColumn('userId')?.setFilterValue(value === 'all' ? undefined : parseInt(value))
+            }}
           >
             <SelectTrigger className="w-[180px]">
               <SelectValue placeholder="Filtrar por usuário" />
@@ -257,12 +268,13 @@ export function TodosListClient({ initialTodos }: TodosListClientProps) {
             </SelectContent>
           </Select>
           <Select
-            value={(table.getColumn('completed')?.getFilterValue() as string) ?? ''}
-            onValueChange={(value) =>
+            value={completedFilter}
+            onValueChange={(value) => {
+              setCompletedFilter(value)
               table.getColumn('completed')?.setFilterValue(
-                value === 'all' ? '' : value === 'true'
+                value === 'all' ? undefined : value === 'true'
               )
-            }
+            }}
           >
             <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="Status" />
