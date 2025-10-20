@@ -6,7 +6,7 @@ import Link from 'next/link'
 
 export default function Loading() {
   return (
-    <main className="container mx-auto px-4 py-8">
+    <main className="container mx-auto px-4 py-8 animate-in fade-in-0 duration-200">
       <div className="space-y-6">
         {/* Header com botão voltar */}
         <div className="flex items-center gap-4">
@@ -17,8 +17,8 @@ export default function Loading() {
             </Link>
           </Button>
           <div className="space-y-1">
-            <Skeleton className="h-8 w-48" />
-            <Skeleton className="h-4 w-64" />
+            <Skeleton className="h-8 w-48 animate-pulse" />
+            <Skeleton className="h-4 w-64 animate-pulse" />
           </div>
         </div>
 
@@ -34,9 +34,9 @@ export default function Loading() {
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 {Array.from({ length: 8 }).map((_, i) => (
-                  <div key={i} className="space-y-2">
-                    <Skeleton className="h-4 w-16" />
-                    <Skeleton className="h-5 w-full" />
+                  <div key={i} className="space-y-2 animate-in slide-in-from-left-1 duration-300" style={{ animationDelay: `${i * 50}ms` }}>
+                    <Skeleton className="h-4 w-16 animate-pulse" />
+                    <Skeleton className="h-5 w-full animate-pulse" />
                   </div>
                 ))}
               </div>
@@ -54,9 +54,9 @@ export default function Loading() {
             <CardContent>
               <div className="space-y-3">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="flex items-center gap-3 p-3 border rounded">
-                    <Skeleton className="h-4 w-4" />
-                    <Skeleton className="h-4 flex-1" />
+                  <div key={i} className="flex items-center gap-3 p-3 border rounded animate-in slide-in-from-right-1 duration-300" style={{ animationDelay: `${i * 75}ms` }}>
+                    <Skeleton className="h-4 w-4 animate-pulse" />
+                    <Skeleton className="h-4 flex-1 animate-pulse" />
                   </div>
                 ))}
               </div>

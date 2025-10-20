@@ -17,6 +17,7 @@ import Link from 'next/link'
 import { useUsers } from '@/lib/hooks/use-users'
 import { User } from '@/lib/types'
 import { Button } from '@/components/ui/button'
+import { NavigationButton } from '@/components/ui/navigation-button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
@@ -139,12 +140,25 @@ export function UsersList({ initialData }: UsersListClientProps = {}) {
         id: 'actions',
         header: 'Ações',
         cell: ({ row }) => (
-          <Button asChild size="sm" variant="outline">
-            <Link href={`/users/${row.original.id}`}>
+          <div className="flex items-center gap-2">
+            <NavigationButton 
+              href={`/users/${row.original.id}`}
+              size="sm" 
+              variant="outline"
+            >
               <Eye className="h-4 w-4 mr-2" />
               Ver Detalhes
+            </NavigationButton>
+            {/* Link invisível para prefetch */}
+            <Link 
+              href={`/users/${row.original.id}`} 
+              prefetch={true}
+              className="sr-only"
+              tabIndex={-1}
+            >
+              Prefetch
             </Link>
-          </Button>
+          </div>
         ),
         size: 120,
       }),

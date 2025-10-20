@@ -27,9 +27,9 @@ export function UserDetailClient({ initialUser, initialTodos }: UserDetailClient
   const completionRate = todos?.length ? Math.round((completedTodos.length / todos.length) * 100) : 0
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-in fade-in-0 slide-in-from-bottom-4 duration-500">
       {/* Header com navegação */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 animate-in slide-in-from-left-1 duration-300">
         <Button variant="outline" size="sm" asChild>
           <Link href="/users">
             <ArrowLeft className="h-4 w-4 mr-2" />
@@ -46,7 +46,7 @@ export function UserDetailClient({ initialUser, initialTodos }: UserDetailClient
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Informações do Usuário */}
-        <Card>
+        <Card className="animate-in slide-in-from-left-1 duration-400 delay-100">
           <CardHeader>
             <CardTitle>Informações Pessoais</CardTitle>
             <CardDescription>
@@ -123,7 +123,7 @@ export function UserDetailClient({ initialUser, initialTodos }: UserDetailClient
         </Card>
 
         {/* Tarefas do Usuário */}
-        <Card>
+        <Card className="animate-in slide-in-from-right-1 duration-400 delay-200">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
