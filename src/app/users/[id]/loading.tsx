@@ -1,8 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Button } from '@/components/ui/button'
+import { NavigationButton } from '@/components/ui/navigation-button'
 import { ArrowLeft } from 'lucide-react'
-import Link from 'next/link'
 
 export default function Loading() {
   return (
@@ -10,12 +9,14 @@ export default function Loading() {
       <div className="space-y-6">
         {/* Header com botão voltar */}
         <div className="flex items-center gap-4">
-          <Button variant="outline" size="sm" asChild>
-            <Link href="/users">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Voltar
-            </Link>
-          </Button>
+          <NavigationButton 
+            href="/users"
+            variant="outline" 
+            size="sm"
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Voltar
+          </NavigationButton>
           <div className="space-y-1">
             <Skeleton className="h-8 w-48 animate-pulse" />
             <Skeleton className="h-4 w-64 animate-pulse" />

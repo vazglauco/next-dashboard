@@ -1,11 +1,10 @@
 'use client'
 
 import { ArrowLeft, MapPin, Phone, Mail, Globe, Building, Check, X } from 'lucide-react'
-import Link from 'next/link'
-import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
+import { NavigationButton } from '@/components/ui/navigation-button'
 import { useUser, useTodosByUser } from '@/lib/hooks/use-users'
 import { User, Todo } from '@/lib/types'
 
@@ -30,12 +29,14 @@ export function UserDetailClient({ initialUser, initialTodos }: UserDetailClient
     <div className="space-y-6 animate-in fade-in-0 slide-in-from-bottom-4 duration-500">
       {/* Header com navegação */}
       <div className="flex items-center gap-4 animate-in slide-in-from-left-1 duration-300">
-        <Button variant="outline" size="sm" asChild>
-          <Link href="/users">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Voltar
-          </Link>
-        </Button>
+        <NavigationButton 
+          href="/users"
+          variant="outline" 
+          size="sm"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Voltar
+        </NavigationButton>
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{user.name}</h1>
           <p className="text-muted-foreground">

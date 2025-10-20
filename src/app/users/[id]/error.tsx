@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { AlertCircle, RefreshCw, ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import Link from 'next/link'
+import { NavigationButton } from '@/components/ui/navigation-button'
 
 export default function Error({
   error,
@@ -23,12 +23,14 @@ export default function Error({
       <div className="space-y-6">
         {/* Header com botão voltar */}
         <div className="flex items-center gap-4">
-          <Button variant="outline" size="sm" asChild>
-            <Link href="/users">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Voltar
-            </Link>
-          </Button>
+          <NavigationButton 
+            href="/users"
+            variant="outline" 
+            size="sm"
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Voltar
+          </NavigationButton>
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Usuário</h1>
             <p className="text-muted-foreground">
@@ -68,12 +70,13 @@ export default function Error({
                 Tentar novamente
               </Button>
               
-              <Button asChild variant="outline">
-                <Link href="/users">
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  Voltar para lista
-                </Link>
-              </Button>
+              <NavigationButton 
+                href="/users"
+                variant="outline"
+              >
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Voltar para lista
+              </NavigationButton>
             </div>
             
             {process.env.NODE_ENV === 'development' && error.digest && (
