@@ -1,0 +1,1 @@
+export { UsersList as UsersListClient } from './users-list'
