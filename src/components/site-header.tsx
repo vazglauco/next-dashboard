@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { NavigationLink } from '@/components/ui/navigation-link'
 import { Home, Users, CheckSquare } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -43,9 +44,10 @@ export function SiteHeader() {
               const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))
               
               return (
-                <Link
+                <NavigationLink
                   key={item.href}
                   href={item.href}
+                  showLoadingState={false}
                   className={cn(
                     'flex items-center space-x-2 transition-colors hover:text-foreground/80',
                     isActive ? 'text-foreground' : 'text-foreground/60'
@@ -53,7 +55,7 @@ export function SiteHeader() {
                 >
                   <Icon className="h-4 w-4" />
                   <span>{item.name}</span>
-                </Link>
+                </NavigationLink>
               )
             })}
           </nav>
@@ -83,9 +85,10 @@ export function SiteHeader() {
             const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))
             
             return (
-              <Link
+              <NavigationLink
                 key={item.href}
                 href={item.href}
+                showLoadingState={false}
                 className={cn(
                   'flex flex-col items-center space-y-1 p-2 text-xs transition-colors hover:text-foreground/80',
                   isActive ? 'text-foreground' : 'text-foreground/60'
@@ -93,7 +96,7 @@ export function SiteHeader() {
               >
                 <Icon className="h-4 w-4" />
                 <span>{item.name}</span>
-              </Link>
+              </NavigationLink>
             )
           })}
         </div>

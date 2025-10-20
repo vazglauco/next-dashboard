@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { NavigationButton } from "@/components/ui/navigation-button";
 import { PageContainer, PageContent } from "@/components/ui/page-layout";
 import { Users, BarChart3, Settings } from "lucide-react";
 
@@ -31,11 +31,13 @@ export default function Home() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button asChild className="w-full">
-                <Link href="/users">
-                  Ver Usuários
-                </Link>
-              </Button>
+              <NavigationButton 
+                href="/users"
+                variant="default" 
+                className="w-full"
+              >
+                Ver Usuários
+              </NavigationButton>
             </CardContent>
           </Card>
 
@@ -50,11 +52,13 @@ export default function Home() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button asChild className="w-full">
-                <Link href="/todos">
-                  Ver Tarefas
-                </Link>
-              </Button>
+              <NavigationButton 
+                href="/todos"
+                variant="default" 
+                className="w-full"
+              >
+                Ver Tarefas
+              </NavigationButton>
             </CardContent>
           </Card>
 
