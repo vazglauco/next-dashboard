@@ -2,9 +2,9 @@
 
 import { useEffect } from 'react'
 import { AlertCircle, Home } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { PageContainer, PageContent } from '@/components/ui/page-layout'
-import { EmptyState } from '@/components/ui/empty-state'
+import { Button } from '@/ui/components/button'
+import { PageContainer, PageContent } from '@/ui/components/page-layout'
+import { EmptyState } from '@/ui/components/empty-state'
 
 export default function Error({
   error,

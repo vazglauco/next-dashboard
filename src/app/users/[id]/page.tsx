@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 import { Suspense } from 'react'
-import { UserDetailServer } from '@/components/users/user-detail-server'
+import { UserDetailServer } from '@/features/users/components/user-detail-server'
 
 interface UserDetailPageProps {
   params: Promise<{ id: string }>

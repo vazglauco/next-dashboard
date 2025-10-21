@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { Suspense } from 'react'
-import { TodosListServer, TodosListSkeleton } from '@/components/todos/todos-list-server'
-import { PageContainer, PageHeader, PageContent } from '@/components/ui/page-layout'
+import { TodosListServer, TodosListSkeleton } from '@/features/todos/components/todos-list-server'
+import { PageContainer, PageHeader, PageContent } from '@/ui/components/page-layout'
 
 export const metadata: Metadata = {
   title: 'Tarefas | Next Dashboard',

@@ -1,5 +1,5 @@
-import { PageContainer, PageHeader, PageContent } from '@/components/ui/page-layout'
-import { LoadingState } from '@/components/ui/loading-state'
+import { PageContainer, PageHeader, PageContent } from '@/ui/components/page-layout'
+import { LoadingState } from '@/ui/components/loading-state'
 
 export default function Loading() {
   return (

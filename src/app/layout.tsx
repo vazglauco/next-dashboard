@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { QueryProvider } from "@/components/providers/query-provider";
-import { ThemeProvider } from "@/components/theme-provider";
-import { SiteHeader } from "@/components/site-header";
-import { NavigationProgress } from "@/components/navigation-progress";
-import { Toaster } from "@/components/ui/sonner";
+import { QueryProvider } from "@/ui/components/providers/query-provider";
+import { ThemeProvider } from "@/ui/components/theme-provider";
+import { SiteHeader } from "@/ui/layout/header";
+import { NavigationProgress } from "@/ui/components/navigation-progress";
+import { Toaster } from "@/ui/components/sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -48,3 +48,4 @@ export default function RootLayout({
     </html>
   );
 }
+

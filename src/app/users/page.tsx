@@ -1,8 +1,8 @@
 import { Metadata } from 'next'
 import { Suspense } from 'react'
-import { UsersListServer } from '@/components/users/users-list-server'
-import { PageContainer, PageHeader, PageContent } from '@/components/ui/page-layout'
-import { LoadingState } from '@/components/ui/loading-state'
+import { UsersListServer } from '@/features/users/components/users-list-server'
+import { PageContainer, PageHeader, PageContent } from '@/ui/components/page-layout'
+import { LoadingState } from '@/ui/components/loading-state'
 
 export const metadata: Metadata = {
   title: 'Usuários | Next Dashboard',

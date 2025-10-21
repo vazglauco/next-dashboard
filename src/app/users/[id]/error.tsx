@@ -2,9 +2,9 @@
 
 import { useEffect } from 'react'
 import { AlertCircle, RefreshCw, ArrowLeft } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { NavigationButton } from '@/components/ui/navigation-button'
+import { Button } from '@/ui/components/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/components/card'
+import { NavigationButton } from '@/ui/components/navigation-button'
 
 export default function Error({
   error,

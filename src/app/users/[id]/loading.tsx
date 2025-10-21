@@ -1,7 +1,7 @@
-import { PageContainer, PageContent } from '@/components/ui/page-layout'
-import { NavigationButton } from '@/components/ui/navigation-button'
-import { LoadingState } from '@/components/ui/loading-state'
-import { Skeleton } from '@/components/ui/skeleton'
+import { PageContainer, PageContent } from '@/ui/components/page-layout'
+import { NavigationButton } from '@/ui/components/navigation-button'
+import { LoadingState } from '@/ui/components/loading-state'
+import { Skeleton } from '@/ui/components/skeleton'
 import { ArrowLeft } from 'lucide-react'
 
 export default function Loading() {
