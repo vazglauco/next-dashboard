@@ -10,7 +10,7 @@ import { cn } from '@/core/utils'
 const navigation = [
   {
     name: 'Dashboard',
-    href: '/',
+    href: '/dashboard',
     icon: Home,
   },
   {
@@ -30,59 +30,58 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
-      <div className="container flex h-14 max-w-screen-2xl items-center">
-        <div className="mr-4 hidden md:flex">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
-            <CheckSquare className="h-6 w-6" />
-            <span className="hidden font-bold sm:inline-block">
-              Next Dashboard
-            </span>
-          </Link>
-          <nav className="flex items-center gap-4 text-sm lg:gap-6">
-            {navigation.map((item) => {
-              const Icon = item.icon
-              const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))
-              
-              return (
-                <NavigationLink
-                  key={item.href}
-                  href={item.href}
-                  showLoadingState={false}
-                  className={cn(
-                    'flex items-center space-x-2 transition-colors hover:text-foreground/80',
-                    isActive ? 'text-foreground' : 'text-foreground/60'
-                  )}
-                >
-                  <Icon className="h-4 w-4" />
-                  <span>{item.name}</span>
-                </NavigationLink>
-              )
-            })}
-          </nav>
-        </div>
-
-        {/* Mobile navigation */}
-        <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
-          <div className="w-full flex-1 md:w-auto md:flex-none">
-            <div className="flex md:hidden">
-              <Link href="/" className="flex items-center space-x-2">
-                <CheckSquare className="h-6 w-6" />
-                <span className="font-bold">Dashboard</span>
-              </Link>
-            </div>
+      <div className="container mx-auto h-16 px-4">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center h-full gap-4">
+          {/* Logo - Esquerda */}
+          <div className="flex items-center justify-start">
+            <Link href="/dashboard" className="flex items-center space-x-2">
+              <CheckSquare className="h-6 w-6" />
+              <span className="hidden font-bold sm:inline-block">
+                Next Dashboard
+              </span>
+            </Link>
           </div>
-          <nav className="flex items-center">
-            <ThemeToggle />
+
+          {/* Desktop Navigation - Centro EXATO */}
+          <nav className="hidden md:flex items-center">
+            <div className="flex items-center gap-6">
+              {navigation.map((item) => {
+                const Icon = item.icon
+                const isActive = pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))
+                
+                return (
+                  <NavigationLink
+                    key={item.href}
+                    href={item.href}
+                    showLoadingState={false}
+                    className={cn(
+                      'flex items-center space-x-2 px-3 py-2 rounded-md transition-all duration-200 hover:bg-accent hover:text-accent-foreground',
+                      isActive 
+                        ? 'bg-accent text-accent-foreground font-medium' 
+                        : 'text-muted-foreground hover:text-foreground'
+                    )}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span className="text-sm">{item.name}</span>
+                  </NavigationLink>
+                )
+              })}
+            </div>
           </nav>
+
+          {/* Theme Toggle - Direita */}
+          <div className="flex items-center justify-end">
+            <ThemeToggle />
+          </div>
         </div>
       </div>
       
       {/* Mobile navigation menu */}
       <div className="border-t md:hidden">
-        <div className="container flex items-center justify-around py-2">
+        <div className="container mx-auto grid grid-cols-3 gap-2 py-3 px-4">
           {navigation.map((item) => {
             const Icon = item.icon
-            const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))
+            const isActive = pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))
             
             return (
               <NavigationLink
@@ -90,12 +89,14 @@ export function SiteHeader() {
                 href={item.href}
                 showLoadingState={false}
                 className={cn(
-                  'flex flex-col items-center space-y-1 p-2 text-xs transition-colors hover:text-foreground/80',
-                  isActive ? 'text-foreground' : 'text-foreground/60'
+                  'flex flex-col items-center justify-center space-y-1 p-3 rounded-lg transition-all duration-200',
+                  isActive 
+                    ? 'bg-accent text-accent-foreground' 
+                    : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'
                 )}
               >
-                <Icon className="h-4 w-4" />
-                <span>{item.name}</span>
+                <Icon className="h-5 w-5" />
+                <span className="text-xs font-medium">{item.name}</span>
               </NavigationLink>
             )
           })}

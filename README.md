@@ -1,49 +1,38 @@
 # Next Dashboard
 
-Um painel administrativo moderno e minimalista construído com Next.js 15, TypeScript, Tailwind CSS, React Query e shadcn/ui.
+Painel administrativo moderno construído com Next.js 15, TypeScript, React Query e shadcn/ui. Aplicação completa com gerenciamento de usuários e sistema CRUD de tarefas.
 
-## ✨ Funcionalidades Implementadas
+## Funcionalidades
 
-### 📋 **Fase 1** - Listagem de Usuários (Completa)
-- Interface completa com React Table para filtros, ordenação e busca
-- Cache inteligente com React Query (stale-while-revalidate)
-- Loading states e error boundaries
-- Design responsivo e acessível
+### 👥 Gerenciamento de Usuários
+- **Listagem completa** com React Table (filtros, ordenação, busca)
+- **Detalhes de usuário** com visualização de tarefas associadas
+- **Busca em tempo real** por nome, email ou empresa
+- **Navegação fluida** entre páginas com loading states
 
-### 🚀 **Fase 2** - Navegação e Relação Users ↔ Todos (Completa)
-- Páginas dinâmicas com App Router `/users/[id]`
-- Detalhes de usuário com tarefas associadas
-- Navegação fluida com loading states melhorados
-- Transitions suaves entre páginas
+### ✅ Sistema de Tarefas (CRUD Completo)
+- **Criar tarefas** com formulários validados (React Hook Form + Zod)
+- **Editar e excluir** com confirmações e feedback visual
+- **Alternar status** (pendente/concluída) com atualizações otimistas
+- **Filtros avançados** por usuário, status e busca global
+- **Atualizações em tempo real** com cache inteligente
 
-### ⚡ **Fase 3** - CRUD de Tarefas (Completa)
-- **Create**: Formulários com React Hook Form + Zod validation
-- **Read**: Listagem com filtros avançados e busca
-- **Update**: Edição inline com atualizações otimistas
-- **Delete**: Exclusão com confirmação
-- **Toggle**: Alternar status completed/pending
-- Atualizações otimistas para UX fluida
+### 🎨 Interface e UX
+- **Design responsivo** mobile-first com Tailwind CSS
+- **Componentes acessíveis** baseados em shadcn/ui
+- **Loading states** e error boundaries para melhor experiência
+- **Toasts informativos** para feedback de ações
+- **Navegação centralizada** com estados ativos
 
 ## 🛠️ Stack Técnica
 
-### Frontend
-- **Next.js 15**: App Router com Server/Client Components
-- **TypeScript**: Tipagem forte em todo o projeto
-- **Tailwind CSS**: Utilitários para estilização
-- **shadcn/ui**: Design system consistente e acessível
-
-### Estado e Dados
-- **React Query**: Cache inteligente e gerenciamento de servidor state
-- **React Table**: Tabelas headless com filtros e ordenação
-- **React Hook Form**: Formulários performáticos com validação
-- **Zod**: Schema validation para TypeScript
-
-### Recursos Avançados
-- Server/Client Components otimizados
-- Loading states e error boundaries
-- Atualizações otimistas (Optimistic Updates)
-- Cache invalidation inteligente
-- Responsive design mobile-first
+- **Next.js 15** - App Router com Server/Client Components
+- **TypeScript** - Tipagem forte em todo o projeto
+- **React Query** - Cache inteligente e gerenciamento de estado servidor
+- **React Table** - Tabelas avançadas com filtros e ordenação
+- **Tailwind CSS** - Estilização utilitária e responsiva
+- **shadcn/ui** - Design system consistente e acessível
+- **React Hook Form + Zod** - Formulários performáticos com validação
 
 ## 📦 Instalação e Execução
 
@@ -57,107 +46,116 @@ npm install
 
 # Executar em desenvolvimento
 npm run dev
-
-# Build para produção
-npm run build
-npm start
 ```
 
-## 🔧 Estrutura do Projeto
+Acesse `http://localhost:3000` no navegador.
+
+## 🏗️ Estrutura do Projeto
 
 ```
 src/
-├── app/                    # App Router (Next.js 15)
-│   ├── users/             # Páginas de usuários
-│   │   └── [id]/         # Rotas dinâmicas
-│   ├── todos/            # Páginas de tarefas
-│   └── layout.tsx        # Layout raiz com providers
-├── components/           # Componentes reutilizáveis
-│   ├── ui/              # shadcn/ui components
-│   ├── users/           # Componentes de usuários
-│   └── todos/           # Componentes de tarefas (CRUD)
-├── lib/                 # Utilities e configurações
-│   ├── hooks/          # React hooks customizados
-│   ├── schemas/        # Zod schemas para validação
-│   ├── api.ts          # Cliente da API
-│   └── types.ts        # Definições de tipos TypeScript
-└── styles/             # Estilos globais do Tailwind
+├── app/                    # Páginas e rotas (App Router)
+│   ├── users/             # Gerenciamento de usuários
+│   ├── todos/             # Sistema de tarefas
+│   └── layout.tsx         # Layout principal
+├── core/                  # Lógica de negócio compartilhada
+│   ├── api/              # Cliente HTTP e endpoints
+│   ├── hooks/            # Hooks customizados React Query
+│   └── utils/            # Utilitários e types
+├── features/             # Módulos por funcionalidade
+│   ├── users/            # Componentes de usuários
+│   └── todos/            # Componentes CRUD de tarefas
+└── ui/                   # Interface e layout
+    ├── components/       # shadcn/ui components
+    └── layout/          # Header e estrutura
 ```
 
-## 🎯 Funcionalidades Principais
+## 🎯 Recursos Avançados
 
-### 👥 Gestão de Usuários
-- Listagem com filtros em tempo real
-- Busca global por nome, email, empresa
+### Performance
+- **Cache automático** de 5 minutos com React Query
+- **Atualizações otimistas** para ações instantâneas
+- **Lazy loading** com Suspense e loading states
+- **Bundle otimizado** com Next.js 15
+
+### Experiência do Usuário
+- **Feedback visual** com toasts para todas as ações
+- **Estados de loading** durante carregamento de dados
+- **Error boundaries** para recuperação automática
+- **Navegação suave** entre páginas
+
+### Qualidade de Código
+- **TypeScript rigoroso** sem uso de `any`
+- **Validação de formulários** com Zod schemas
+- **Componentes reutilizáveis** e bem tipados
+- **Arquitetura Feature-Sliced Design**
+
+## 🔄 Funcionalidades em Destaque
+
+### Data Fetching Inteligente
+- Cache automático com invalidação estratégica
+- Retry automático em caso de falhas
+- Background updates sem impacto na UX
+- DevTools para debugging de queries
+
+### Formulários Avançados
+- Validação em tempo real com feedback visual
+- Controle de estado performático
+- Acessibilidade completa (ARIA, focus management)
+- Integração seamless com React Query mutations
+
+### Tabelas Interativas
 - Ordenação por qualquer coluna
-- Detalhes completos de cada usuário
-- Tarefas associadas ao usuário
+- Filtros múltiplos e busca global
+- Estados de loading por seção
+- Responsividade completa
 
-### ✅ CRUD de Tarefas
-- **Criar**: Modal com formulário validado
-- **Visualizar**: Tabela com filtros por usuário e status
-- **Editar**: Modal de edição com dados pré-preenchidos
-- **Deletar**: Confirmação antes da exclusão
-- **Toggle Status**: Marcar como concluída/pendente
-- Feedback visual com toasts para todas as ações
+## � API e Dados
 
-### � Performance e UX
-- Cache automático de 5 minutos com revalidação
-- Atualizações otimistas para ações instantâneas
-- Loading skeletons durante carregamento
-- Error boundaries para recuperação de erros
-- Navegação suave entre páginas
-
-## 📖 Como Usar
-
-1. **Início**: Acesse `http://localhost:3000` após executar `npm run dev`
-2. **Usuários**: Navegue para ver listagem com filtros e busca
-3. **Detalhes**: Clique em qualquer usuário para ver informações completas
-4. **Tarefas**: Acesse CRUD completo de tarefas com todas as operações
-5. **Filtros**: Use filtros avançados por usuário, status, busca global
-
-## 🔄 API e Dados
-
-- **JSONPlaceholder**: API externa para demonstração
-- **Cache Inteligente**: React Query com stale-while-revalidate
-- **Optimistic Updates**: Atualizações instantâneas na UI
-- **Error Handling**: Retry automático e recuperação de erros
-- **Invalidação**: Cache invalidation automática após mutations
+- **JSONPlaceholder** - API externa para demonstração
+- **React Query** - Cache inteligente com stale-while-revalidate
+- **Optimistic Updates** - Interface sempre responsiva
+- **Error Handling** - Recuperação automática e manual
 
 ## 🎨 Design System
 
-- **shadcn/ui**: Componentes base consistentes
-- **Tailwind CSS**: Utilitários para customização
-- **Acessibilidade**: ARIA labels, focus management, keyboard navigation
-- **Responsivo**: Mobile-first design adaptativo
-- **Dark/Light**: Preparado para theme switching (futuro)
+Baseado em **shadcn/ui** com:
+- Componentes acessíveis e reutilizáveis
+- Tokens de design consistentes
+- Suporte completo a Tailwind CSS
+- Preparado para tema dark/light (futuro)
 
-## 🧪 Qualidade de Código
+## 📱 Responsividade
 
-- **TypeScript**: Tipagem forte sem `any`
-- **ESLint**: Linting rigoroso configurado
-- **Prettier**: Formatação consistente
-- **Arquivo AGENTS.md**: Instruções para desenvolvimento
+- **Mobile-first** design adaptativo
+- **Breakpoints otimizados** para todos os dispositivos
+- **Touch-friendly** interfaces em mobile
+- **Navigation adaptativa** desktop/mobile
 
-## 🚀 Próximas Funcionalidades
+## 🧪 Scripts Disponíveis
 
-- [ ] Autenticação e autorização
-- [ ] Dashboard com gráficos e métricas
-- [ ] Dark/Light theme switching
-- [ ] Paginação server-side
-- [ ] Upload de arquivos
-- [ ] Notificações em tempo real
-- [ ] Testes unitários e E2E
-- [ ] PWA capabilities
+```bash
+npm run dev      # Desenvolvimento com hot reload
+npm run build    # Build otimizado para produção
+npm run start    # Executar build de produção
+npm run lint     # Verificar qualidade do código
+```
 
-## 🤝 Desenvolvimento
+## 🚀 Deploy
 
-O projeto segue as diretrizes do arquivo `AGENTS.md` para manter:
-- Código limpo e tipado
-- Componentes reutilizáveis
-- Performance otimizada
-- Acessibilidade
-- Consistência visual
+Compatível com:
+- **Vercel** (recomendado para Next.js)
+- **Netlify**
+- **Railway**
+- **Docker** (configuração disponível)
+
+## 🤝 Contribuição
+
+1. Fork o projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`)
+3. Commit suas mudanças (`git commit -m 'Adiciona nova feature'`)
+4. Push para a branch (`git push origin feature/nova-feature`)
+5. Abra um Pull Request
 
 ## 📄 Licença
 
